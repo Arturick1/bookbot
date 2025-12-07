@@ -1,9 +1,14 @@
-print("starting program")
+import sys
 
 from stats import word_count, letter_count, sorted_list
 
 def main():
-    book_path = "books/frankenstein.txt"
+
+    if len(sys.argv) != 2:
+        print("Usage: python3 main.py <path_to_book>")
+        sys.exit(1)
+
+    book_path =  sys.argv[1]
     text = get_book_text(book_path)
     words = word_count(text)
     letters = letter_count(text)
@@ -25,6 +30,5 @@ def get_book_text(path):
 
     
 
-
-
-main()
+if __name__ == "__main__":
+    main()
